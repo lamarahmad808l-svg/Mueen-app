@@ -129,7 +129,7 @@ importers:
         specifier: ^4.1.14
         version: 4.3.5(vite@7.3.8(@types/node@25.9.13)(jiti@2.7.0)(lightningcss@1.33.0))
       '@types/node':
-        specifier: 'catalog:'
+        specifier: ^25.3.3
         version: 25.9.13
       '@types/react':
         specifier: ^19.2.0
@@ -149,6 +149,24 @@ importers:
       vite:
         specifier: ^7.3.0
         version: 7.3.8(@types/node@25.9.13)(jiti@2.7.0)(lightningcss@1.33.0)
+
+  lib/api-client-react:
+    devDependencies:
+      typescript:
+        specifier: ~5.9.2
+        version: 5.9.3
+
+  lib/api-zod:
+    devDependencies:
+      typescript:
+        specifier: ~5.9.2
+        version: 5.9.3
+
+  lib/db:
+    devDependencies:
+      typescript:
+        specifier: ~5.9.2
+        version: 5.9.3
 
 packages:
 
