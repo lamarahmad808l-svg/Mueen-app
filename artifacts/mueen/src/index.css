@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@theme {
+  --font-cairo: "Cairo", ui-sans-serif, system-ui, sans-serif;
+  --font-tajawal: "Tajawal", ui-sans-serif, system-ui, sans-serif;
+
+  --color-deep-50: #f0f9ff;
+  --color-deep-100: #e0f2fe;
+  --color-deep-200: #bae6fd;
+  --color-deep-300: #7dd3fc;
+  --color-deep-400: #38bdf8;
+  --color-deep-500: #0ea5e9;
+  --color-deep-600: #0284c7;
+  --color-deep-700: #0369a1;
+  --color-deep-800: #075985;
+  --color-deep-900: #0c3d5c;
+  --color-deep-950: #082f39;
+
+  --color-mint-300: #6ee7d3;
+  --color-mint-400: #34d3bd;
+  --color-mint-500: #14b8a6;
+  --color-mint-600: #0d9488;
+
+  --color-sand-100: #fdf8f2;
+  --color-sand-200: #f7efe3;
+  --color-ink: #0d2b3a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-cairo);
+  background-color: #f4fafd;
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-tajawal {
+  font-family: var(--font-tajawal);
+}
+
+/* Glass panels */
+.glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.glass-dark {
+  background: rgba(8, 47, 57, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Animated water wave divider */
+@keyframes wave-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.wave {
+  animation: wave-drift 14s linear infinite;
+}
+
+.wave-slow {
+  animation: wave-drift 24s linear infinite reverse;
+}
+
+/* Floating droplets */
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(4deg);
+  }
+}
+
+.float-soft {
+  animation: float-soft 6s ease-in-out infinite;
+}
+
+/* Ripple pulse on water surface */
+@keyframes ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.ripple {
+  animation: ripple 3s ease-out infinite;
+}
+
+/* Shimmer highlight for premium cards */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer-line {
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.7) 50%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 6s ease-in-out infinite;
+}
+
+/* Water fill animation for tank visual */
+@keyframes slosh {
+  0%,
+  100% {
+    transform: translateX(-6px) rotate(-2deg);
+  }
+  50% {
+    transform: translateX(6px) rotate(2deg);
+  }
+}
+
+.slosh {
+  animation: slosh 5s ease-in-out infinite;
+}
+
+::selection {
+  background: var(--color-deep-200);
+  color: var(--color-deep-900);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-deep-200);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-deep-300);
+}
