@@ -1,0 +1,4 @@
+project_id = "mueen"
+
+[functions.public-config]
+verify_jwt = false
